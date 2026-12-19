@@ -2,6 +2,7 @@ SELECT ord.order_id,
        usr.first_name,
        usr.last_name,
        ord.status,
+	   ord.created_at,
        CASE -->> Ada Kasus
            WHEN status = 'Complete' THEN 'Selesai' --> Dimana situasinya
            WHEN status = 'Shipped' THEN 'Dalam Pengiriman' --> Dimana situasinya
@@ -13,3 +14,4 @@ FROM `bigquery-public-data.thelook_ecommerce.orders` as ord -- atau mau users
 INNER JOIN `bigquery-public-data.thelook_ecommerce.users` as usr -- Jenis Joinnya apa
 ON ord.user_id = usr.id                                          -- Kunci nya apa, dan harus sama
 LIMIT 5;
+
